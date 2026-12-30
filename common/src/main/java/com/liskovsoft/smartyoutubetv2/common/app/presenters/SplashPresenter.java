@@ -27,6 +27,7 @@ import com.liskovsoft.smartyoutubetv2.common.misc.MediaServiceManager;
 import com.liskovsoft.smartyoutubetv2.common.misc.StreamReminderService;
 import com.liskovsoft.smartyoutubetv2.common.prefs.AccountsData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.GeneralData;
+import com.liskovsoft.youtubeapi.service.internal.MediaServiceData;
 import com.liskovsoft.smartyoutubetv2.common.proxy.ProxyManager;
 import com.liskovsoft.smartyoutubetv2.common.utils.IntentExtractor;
 import com.liskovsoft.smartyoutubetv2.common.utils.SimpleEditDialog;
@@ -93,6 +94,7 @@ public class SplashPresenter extends BasePresenter<SplashView> {
             sRunOnce = true;
             RxHelper.setupGlobalErrorHandler();
             initGlobalPrefs();
+            initXiaomiDefaults();
             initProxy();
             initVideoStateService();
             initStreamReminderService();
@@ -168,6 +170,27 @@ public class SplashPresenter extends BasePresenter<SplashView> {
             // 1) Auth token storage init
             // 2) Media service language setup (I assume that context has proper language)
             GlobalPreferences.instance(getContext());
+        }
+    }
+
+    /**
+     * Xiaomi Bắc Ninh TV: hide YouTube Shorts everywhere on the very first launch.<br/>
+     * The user can still turn it back on in Settings. Runs only once per install.
+     */
+    private void initXiaomiDefaults() {
+        if (getContext() == null) {
+            return;
+        }
+
+        try {
+            android.content.SharedPreferences prefs = getContext().getSharedPreferences("xiaomi_bn", Context.MODE_PRIVATE);
+
+            if (!prefs.getBoolean("shorts_hidden_default", false)) {
+                MediaServiceData.instance().setContentHidden(MediaServiceData.CONTENT_SHORTS_ALL, true);
+                prefs.edit().putBoolean("shorts_hidden_default", true).apply();
+            }
+        } catch (Throwable e) {
+            Log.e(TAG, "initXiaomiDefaults error: %s", e.getMessage());
         }
     }
 

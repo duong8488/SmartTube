@@ -44,6 +44,8 @@ public class AboutSettingsPresenter extends BasePresenter<Void> {
 
         String country = LocaleUtility.getCurrentLocale(getContext()).getCountry();
 
+        appendSupportInfo(settingsPresenter);
+
         appendUpdateCheckButton(settingsPresenter);
 
         appendAutoUpdateSwitch(settingsPresenter);
@@ -54,13 +56,22 @@ public class AboutSettingsPresenter extends BasePresenter<Void> {
 
         appendInstallBridge(settingsPresenter);
 
-        if (!Helpers.equalsAny(country, "RU", "UA")) {
-            appendDonation(settingsPresenter);
-            appendFeedback(settingsPresenter);
-            appendLinks(settingsPresenter);
+        // Xiaomi Bắc Ninh TV: donation/feedback/links of the original author are not shown to customers
+        settingsPresenter.showDialog(mainTitle);
+    }
+
+    private void appendSupportInfo(AppDialogPresenter settingsPresenter) {
+        List<OptionItem> items = new ArrayList<>();
+
+        int[] ids = {R.string.xbn_support_phone, R.string.xbn_support_store1, R.string.xbn_support_store2,
+                R.string.xbn_support_store3, R.string.xbn_support_credit};
+
+        for (int id : ids) {
+            String text = getContext().getString(id);
+            items.add(UiOptionItem.from(text, option -> MessageHelpers.showLongMessage(getContext(), text)));
         }
 
-        settingsPresenter.showDialog(mainTitle);
+        settingsPresenter.appendStringsCategory(getContext().getString(R.string.xbn_support_title), items);
     }
 
     private void appendAutoUpdateSwitch(AppDialogPresenter settingsPresenter) {

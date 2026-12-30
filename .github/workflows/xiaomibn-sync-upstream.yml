@@ -1,0 +1,43 @@
+name: Xiaomi Bac Ninh TV - Đồng bộ SmartTube gốc
+
+# Mỗi ngày kéo bản cập nhật của SmartTube gốc về, rồi tự build bản mới.
+# Nếu bị xung đột mã, workflow báo lỗi (GitHub sẽ gửi email) và bạn nhờ Claude xử lý.
+on:
+  schedule:
+    - cron: '17 20 * * *'   # 03:17 sáng giờ Việt Nam
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ github.token }}
+
+      - name: Kéo bản gốc và gộp
+        id: merge
+        run: |
+          git config user.name "xiaomibn-bot"
+          git config user.email "xiaomibn-bot@users.noreply.github.com"
+          git remote add upstream https://github.com/yuliskov/SmartTube.git
+          git fetch upstream master
+          if git merge-base --is-ancestor upstream/master HEAD; then
+            echo "Không có thay đổi mới từ bản gốc."
+            echo "changed=false" >> $GITHUB_OUTPUT
+          else
+            git merge upstream/master -m "Đồng bộ SmartTube gốc"
+            git push origin HEAD:master
+            echo "changed=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Build bản mới
+        if: steps.merge.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run xiaomibn-release.yml --ref master
