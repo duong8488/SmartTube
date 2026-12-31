@@ -70,14 +70,16 @@ jobs:
           URL="https://github.com/${{ github.repository }}/releases/download/latest/XiaomiBacNinhTV.apk"
           cat > out/xiaomibn_update.json <<JSON
           {
+            "package": {
+              "downloadUrl": "${URL}"
+            },
             "${{ steps.ver.outputs.name }}": {
               "versionCode": ${{ steps.ver.outputs.code }},
-              "downloadUrl": "${URL}",
               "changelog": ["Cập nhật ứng dụng Xiaomi Bắc Ninh TV"]
             }
           }
           JSON
-          sed -i 's/^          //' out/xiaomibn_update.json
+          python3 -c "import json;print(json.load(open('out/xiaomibn_update.json'))['package'])"
           cat out/xiaomibn_update.json
           ls -la out
 
