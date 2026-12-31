@@ -17,4 +17,6 @@
     <string translatable="false" name="xbn_support_store2">Cơ sở 2: 60 Chợ Tre, P. Từ Sơn, TP Bắc Ninh</string>
     <string translatable="false" name="xbn_support_store3">Cơ sở 3: Lô số 03-04 Chung cư Thanh Bình, Đường Nguyễn Cao, P. Kinh Bắc, TP Bắc Ninh</string>
     <string translatable="false" name="xbn_support_credit">Ứng dụng dựa trên SmartTube (giấy phép GPL-3.0). Mã nguồn: github.com/duong8488/smarttube</string>
+    <string translatable="false" name="xbn_header_phone">Hotline / Zalo: 0328.035.668</string>
+    <string translatable="false" name="xbn_header_address">28 Lý Thái Tổ • 60 Chợ Tre • Nguyễn Cao – TP Bắc Ninh</string>
 </resources>
