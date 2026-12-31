@@ -27,6 +27,7 @@ import com.liskovsoft.smartyoutubetv2.common.misc.MediaServiceManager;
 import com.liskovsoft.smartyoutubetv2.common.misc.StreamReminderService;
 import com.liskovsoft.smartyoutubetv2.common.prefs.AccountsData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.GeneralData;
+import com.liskovsoft.smartyoutubetv2.common.prefs.MainUIData;
 import com.liskovsoft.youtubeapi.service.internal.MediaServiceData;
 import com.liskovsoft.smartyoutubetv2.common.proxy.ProxyManager;
 import com.liskovsoft.smartyoutubetv2.common.utils.IntentExtractor;
@@ -191,6 +192,19 @@ public class SplashPresenter extends BasePresenter<SplashView> {
             }
         } catch (Throwable e) {
             Log.e(TAG, "initXiaomiDefaults error: %s", e.getMessage());
+        }
+
+        try {
+            android.content.SharedPreferences prefs = getContext().getSharedPreferences("xiaomi_bn", Context.MODE_PRIVATE);
+
+            if (!prefs.getBoolean("theme_v1", false)) {
+                MainUIData mainUIData = MainUIData.instance(getContext());
+                java.util.List<MainUIData.ColorScheme> schemes = mainUIData.getColorSchemes();
+                mainUIData.setColorScheme(schemes.get(schemes.size() - 1));
+                prefs.edit().putBoolean("theme_v1", true).apply();
+            }
+        } catch (Throwable e) {
+            Log.e(TAG, "initXiaomiDefaults theme error: %s", e.getMessage());
         }
     }
 

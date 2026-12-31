@@ -68,4 +68,11 @@
     <color name="lb_speech_orb_not_recording">@color/orb_color</color>
     <color name="lb_speech_orb_not_recording_pulsed">@color/orb_bright_color</color>
     <color name="lb_speech_orb_not_recording_icon">@color/orb_icon_color</color>
+    <!-- Xiaomi Bắc Ninh TV: bảng màu cam -->
+    <color name="xiaomi_orange">#FF6900</color>
+    <color name="xiaomi_orange_light">#FFB380</color>
+    <color name="xiaomi_orange_dark">#E55F00</color>
+    <color name="xiaomi_shelf_background">#101010</color>
+    <color name="xiaomi_card_background">#1C1C1C</color>
+    <color name="xiaomi_sidebar_background">#FF6900</color>
 </resources>

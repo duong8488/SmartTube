@@ -248,4 +248,33 @@
         <item name="cardSelectedBackground">@color/card_selected_background_white_grey</item>
     </style>
     <!--  End Color scheme: Dark Blue (OLED)  -->
+
+    <!--  Color scheme: Xiaomi (cam - trắng)  -->
+    <style name="App.Theme.Xiaomi.Player" parent="App.Theme.Leanback.Player">
+        <item name="playbackProgressPrimaryColor">@color/xiaomi_orange</item>
+        <item name="playbackProgressSecondaryColor">@color/xiaomi_orange_light</item>
+        <item name="playbackControlsIconHighlightColor">@color/xiaomi_orange</item>
+        <item name="cardProgressStyle">@style/ProgressBarHorizontal.Xiaomi</item>
+        <item name="shelfBackground">@color/xiaomi_shelf_background</item>
+        <item name="cardDefaultBackground">@color/xiaomi_card_background</item>
+        <item name="android:colorAccent" tools:targetApi="21">@color/xiaomi_orange</item>
+    </style>
+    <style name="App.Theme.Xiaomi.Browse" parent="App.Theme.Leanback.Browse">
+        <item name="android:windowBackground">@color/xiaomi_shelf_background</item>
+        <item name="brandColor">@color/xiaomi_sidebar_background</item>
+        <item name="brandAccentColor">@color/xiaomi_orange</item>
+        <item name="cardProgressStyle">@style/ProgressBarHorizontal.Xiaomi</item>
+        <item name="shelfBackground">@color/xiaomi_shelf_background</item>
+        <item name="cardDefaultBackground">@color/xiaomi_card_background</item>
+        <item name="android:colorAccent" tools:targetApi="21">@color/xiaomi_orange</item>
+        <item name="appLogo">@mipmap/app_logo</item>
+    </style>
+    <style name="App.Theme.Xiaomi.Preferences" parent="App.Theme.Leanback.Preferences">
+        <item name="android:colorPrimary" tools:targetApi="21">@color/xiaomi_orange_dark</item>
+        <item name="android:colorAccent" tools:targetApi="21">@color/xiaomi_orange</item>
+    </style>
+    <style name="ProgressBarHorizontal.Xiaomi" parent="@android:style/Widget.ProgressBar.Horizontal">
+        <item name="android:progressDrawable">@drawable/progress_bar_xiaomi</item>
+    </style>
+    <!--  End Color scheme: Xiaomi  -->
 </resources>
